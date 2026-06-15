@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kongalla Vivek | Senior Full-Stack Engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <style>
+    /* ==========================================================================
+       1. DESIGN SYSTEM & BACKGROUND GRID
+       ========================================================================== */
+    :root {
+      --bg-base: #030712;
+      --bg-surface: #0b0f19;
+      --bg-card: #111827;
+      --text-main: #f3f4f6;
+      --text-muted: #9ca3af;
+      --accent: #38bdf8;
+      --accent-gradient: linear-gradient(135deg, #38bdf8 0%, #6366f1 100%);
+      --border-color: rgba(255, 255, 255, 0.04);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-base);
+      color: var(--text-muted);
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Subtle Cyber Grid & Light Bleeds */
+    body::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(to right, rgba(255,255,255,0.01) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(255,255,255,0.01) 1px, transparent 1px);
+      background-size: 40px 40px;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .ambient-glow {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(160px);
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.4;
+    }
+    .glow-top { width: 600px; height: 600px; background: radial-gradient(circle, #38bdf8 0%, transparent 70%); top: -200px; right: -50px; }
+    .glow-mid { width: 500px; height: 500px; background: radial-gradient(circle, #6366f1 0%, transparent 70%); top: 1000px; left: -100px; }
+
+    section {
+      padding: 160px 10% 80px 10%;
+      position: relative;
+      z-index: 10;
+    }
+
+    h2 {
+      font-size: 3.2rem;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: -2px;
+      margin-bottom: 12px;
+    }
+
+    .section-subtitle {
+      font-size: 0.9rem;
+      color: var(--accent);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      margin-bottom: 64px;
+    }
+
+    /* ==========================================================================
+       2. REFINED FLOATING NAVIGATION
+       ========================================================================== */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      padding: 28px 10%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 1000;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    header.scrolled {
+      padding: 16px 10%;
+      background: rgba(3, 7, 18, 0.7);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border-bottom: 1px solid var(--border-color);
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+    }
+
+    .logo {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: #ffffff;
+      text-decoration: none;
+      letter-spacing: -1px;
+    }
+
+    .logo span { color: var(--accent); }
+
+    .nav-links {
+      display: flex;
+      gap: 44px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      position: relative;
+      color: var(--text-muted);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: color 0.3s ease;
+    }
+
+    .nav-links a:hover, .nav-links a.active { color: #ffffff; }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      width: 100%;
+      transform: scaleX(0);
+      height: 2px;
+      bottom: -6px;
+      left: 0;
+      background: var(--accent-gradient);
+      transform-origin: bottom right;
+      transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .nav-links a:hover::after {
+      transform: scaleX(1);
+      transform-origin: bottom left;
+    }
+
+    /* ==========================================================================
+       3. HERO SECTION & LIVESTREAM DESIGN MATRIX
+       ========================================================================== */
+    .hero-container {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 60px;
+      align-items: center;
+      min-height: 80vh;
+    }
+
+    .hero-content { max-width: 620px; }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(56, 189, 248, 0.05);
+      border: 1px solid rgba(56, 189, 248, 0.15);
+      padding: 6px 16px;
+      border-radius: 100px;
+      color: #38bdf8;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      margin-bottom: 24px;
+    }
+
+    .status-pulse {
+      width: 8px;
+      height: 8px;
+      background: #38bdf8;
+      border-radius: 50%;
+      box-shadow: 0 0 12px #38bdf8;
+      animation: pulse 2s infinite;
+    }
+
+    .hero-content h1 {
+      font-size: 5rem;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1;
+      margin-bottom: 20px;
+      letter-spacing: -3px;
+    }
+
+    .hero-content h1 span {
+      background: var(--accent-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-desc {
+      font-size: 1.2rem;
+      line-height: 1.7;
+      color: var(--text-muted);
+      margin-bottom: 44px;
+    }
+
+    /* Interactive Interface Buttons */
+    .action-row {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .btn {
+      padding: 16px 36px;
+      border-radius: 14px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      cursor: pointer;
+    }
+
+    .btn-main {
+      background: var(--accent-gradient);
+      color: var(--bg-base);
+      box-shadow: 0 8px 30px rgba(56, 189, 248, 0.25);
+      border: none;
+    }
+
+    .btn-main:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 40px rgba(56, 189, 248, 0.45);
+      filter: brightness(1.1);
+    }
+
+    .social-dock {
+      display: flex;
+      gap: 12px;
+    }
+
+    .dock-link {
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      color: var(--text-muted);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 1.35rem;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+
+    .dock-link:hover {
+      color: #ffffff;
+      transform: translateY(-3px);
+    }
+
+    .dock-link.gh:hover {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: rgba(255, 255, 255, 0.25);
+    }
+
+    .dock-link.li:hover {
+      background: rgba(10, 102, 194, 0.1);
+      border-color: #0a66c2;
+      color: #0a66c2;
+    }
+
+    /* Asymmetric Interactive IDE Box */
+    .ide-container {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      box-shadow: 0 40px 80px rgba(0, 0, 0, 0.7);
+      overflow: hidden;
+    }
+
+    .ide-bar {
+      background: rgba(255, 255, 255, 0.02);
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .ide-dots { display: flex; gap: 8px; }
+    .dot { width: 12px; height: 12px; border-radius: 50%; }
+    .d1 { background: #ef4444; }
+    .d2 { background: #eab308; }
+    .d3 { background: #22c55e; }
+    .ide-filename { font-family: 'Fira Code', monospace; font-size: 0.8rem; color: #4b5563; }
+
+    .ide-body {
+      padding: 32px;
+      font-family: 'Fira Code', monospace;
+      font-size: 0.95rem;
+      line-height: 1.7;
+    }
+
+    .kw-p { color: #c084fc; }
+    .kw-v { color: #38bdf8; }
+    .kw-s { color: #4ade80; }
+    .kw-c { color: #4b5563; }
+
+    /* ==========================================================================
+       4. ASYMMETRIC ECOSYSTEM ARCHITECTURE 
+       ========================================================================== */
+    .architecture-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 32px;
+    }
+
+    .arch-card {
+      background: linear-gradient(180deg, rgba(17, 24, 39, 0.4) 0%, rgba(11, 15, 25, 0.4) 100%);
+      border: 1px solid var(--border-color);
+      border-radius: 24px;
+      padding: 48px;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .arch-card:hover {
+      border-color: rgba(99, 102, 241, 0.2);
+      transform: translateY(-4px);
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      margin-bottom: 36px;
+    }
+
+    .card-head .icon-container {
+      width: 56px;
+      height: 56px;
+      background: rgba(56, 189, 248, 0.05);
+      border: 1px solid rgba(56, 189, 248, 0.15);
+      border-radius: 16px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: var(--accent);
+      font-size: 1.5rem;
+    }
+
+    .card-head h3 { color: #ffffff; font-size: 1.6rem; font-weight: 700; }
+
+    .pill-matrix {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .matrix-pill {
+      background: rgba(255, 255, 255, 0.01);
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      color: var(--text-main);
+      padding: 10px 20px;
+      border-radius: 14px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: all 0.3s ease;
+    }
+
+    .matrix-pill:hover {
+      background: rgba(255, 255, 255, 0.04);
+      border-color: rgba(255, 255, 255, 0.12);
+      transform: translateY(-2px);
+    }
+
+    .matrix-pill i { font-size: 1.2rem; }
+    .matrix-pill .fa-html5 { color: #e34f26; }
+    .matrix-pill .fa-css3-alt { color: #1572b6; }
+    .matrix-pill .fa-js { color: #f7df1e; }
+    .matrix-pill .fa-python { color: #3776ab; }
+    .matrix-pill .fa-node-js { color: #339933; }
+
+    .span-two { grid-column: span 2; }
+
+    /* ==========================================================================
+       5. HIGH-CONTRAST PRODUCTION DEPLOYMENTS
+       ========================================================================== */
+    .deployments-masonry {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+      gap: 32px;
+    }
+
+    .deploy-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 28px;
+      overflow: hidden;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .deploy-card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(56, 189, 248, 0.25);
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+    }
+
+    .deploy-visual {
+      height: 240px;
+      background: linear-gradient(135deg, #090d16 0%, #111827 100%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .deploy-visual .v-icon {
+      font-size: 5rem;
+      color: rgba(56, 189, 248, 0.08);
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .deploy-card:hover .deploy-visual .v-icon {
+      color: rgba(56, 189, 248, 0.3);
+      transform: scale(1.1) rotate(2deg);
+    }
+
+    .deploy-body { padding: 40px; }
+    .deploy-body h3 { font-size: 1.6rem; color: #ffffff; margin-bottom: 14px; font-weight: 700; }
+    .deploy-body p { font-size: 1rem; line-height: 1.6; margin-bottom: 32px; }
+
+    .tag-row { display: flex; gap: 10px; flex-wrap: wrap; }
+    .tag-badge {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--border-color);
+      color: var(--text-muted);
+      padding: 6px 16px;
+      border-radius: 100px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    .tag-badge.prime {
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.04);
+      border-color: rgba(56, 189, 248, 0.15);
+    }
+
+    /* ==========================================================================
+       6. TELEMETRY INBOUND CONNECT PORTAL
+       ========================================================================== */
+    .portal-layout {
+      max-width: 900px;
+      margin: 0 auto;
+      background: linear-gradient(135deg, rgba(11, 15, 25, 0.8) 0%, rgba(3, 7, 18, 0.9) 100%);
+      border: 1px solid var(--border-color);
+      border-radius: 32px;
+      padding: 64px;
+      display: grid;
+      grid-template-columns: 1fr 1.3fr;
+      gap: 60px;
+      backdrop-filter: blur(16px);
+    }
+
+    .portal-endpoints { display: flex; flex-direction: column; gap: 36px; }
+    .end-node { display: flex; align-items: center; gap: 24px; }
+
+    .end-node .node-shell {
+      width: 56px;
+      height: 56px;
+      background: rgba(99, 102, 241, 0.04);
+      border: 1px solid rgba(99, 102, 241, 0.15);
+      border-radius: 16px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #818cf8;
+      font-size: 1.4rem;
+    }
+
+    .end-node div span { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1.5px; color: #4b5563; font-weight: 700; }
+    .end-node div h4 { color: #ffffff; font-size: 1.1rem; margin-top: 4px; font-weight: 600; }
+
+    .portal-fields { display: flex; flex-direction: column; gap: 24px; }
+    .field-node {
+      width: 100%;
+      padding: 18px;
+      background: #050811;
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      color: #ffffff;
+      outline: none;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+    }
+    .field-node:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.08);
+    }
+
+    footer {
+      text-align: center;
+      padding: 64px 0;
+      border-top: 1px solid var(--border-color);
+      font-size: 0.9rem;
+      color: #4b5563;
+    }
+
+    /* Keyframe Engine */
+    @keyframes pulse { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.2); opacity: 0.6; } }
+
+    /* Responsive Logic */
+    @media (max-width: 1024px) {
+      header { padding: 20px 6%; }
+      .nav-links { display: none; }
+      .hero-container { grid-template-columns: 1fr; text-align: center; margin-top: 40px; gap: 60px; }
+      .hero-content { max-width: 100%; }
+      .hero-content h1 { font-size: 3.8rem; }
+      .action-row { flex-direction: column; width: 100%; gap: 20px; }
+      .btn-main { width: 100%; justify-content: center; }
+      .architecture-grid { grid-template-columns: 1fr; }
+      .span-two { grid-column: span 1; }
+      .portal-layout { grid-template-columns: 1fr; padding: 40px 24px; gap: 48px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="ambient-glow glow-top"></div>
+  <div class="ambient-glow glow-mid"></div>
+
+  <header id="navbar">
+    <a href="#" class="logo">Vivek<span>.Ecosystem</span></a>
+    <ul class="nav-links">
+      <li><a href="#" class="active">Interface</a></li>
+      <li><a href="#architecture">Architecture</a></li>
+      <li><a href="#deployments">Deployments</a></li>
+      <li><a href="#portal">Connection</a></li>
+    </ul>
+  </header>
+
+  <section id="home">
+    <div class="hero-container">
+      <div class="hero-content">
+        <div class="status-pill">
+          <div class="status-pulse"></div> Production Pipeline Operational
+        </div>
+        <h1>Kongalla <span>Vivek</span></h1>
+        <p class="hero-desc">
+          Full-Stack Software Engineer focused on deploying distributed background infrastructure pipelines alongside high-performance client architectures.
+        </p>
+        
+        <div class="action-row">
+          <a href="#" class="btn btn-main" target="_blank" download>
+            <i class="fa-solid fa-arrow-down-to-line"></i> Secure Resume Copy
+          </a>
+          
+          <div class="social-dock">
+            <a href="#" class="dock-link gh" title="Access GitHub Node" target="_blank">
+              <i class="fa-brands fa-github"></i>
+            </a>
+            <a href="#" class="dock-link li" title="Access LinkedIn Node" target="_blank">
+              <i class="fa-brands fa-linkedin-in"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="ide-container">
+        <div class="ide-bar">
+          <div class="ide-dots">
+            <div class="dot d1"></div>
+            <div class="dot d2"></div>
+            <div class="dot d3"></div>
+          </div>
+          <div class="ide-filename">telemetry_core.py</div>
+        </div>
+        <div class="ide-body">
+          <p><span class="kw-p">class</span> <span class="kw-v">SystemNode</span>:</p>
+          <p>&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw-p">def</span> <span class="kw-v">__init__</span>(<span class="kw-p">self</span>):</p>
+          <p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw-p">self</span>.engineer = <span class="kw-s">"Kongalla Vivek"</span></p>
+          <p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw-p">self</span>.stack = [<span class="kw-s">"Python"</span>, <span class="kw-s">"Full-Stack UI"</span>]</p>
+          <p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw-p">self</span>.status = <span class="kw-s">"Active_Ecosystem"</span></p>
+          <p><br><span class="kw-c"># Initializing deployment protocols</span></p>
+          <p>node = <span class="kw-v">SystemNode</span>()</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="architecture">
+    <h2>Ecosystem Architecture</h2>
+    <p class="section-subtitle">Core Technical Competency Mappings</p>
+    
+    <div class="architecture-grid">
+      <div class="arch-card">
+        <div class="card-head">
+          <div class="icon-container"><i class="fa-solid fa-code"></i></div>
+          <h3>Client Layer Integration</h3>
+        </div>
+        <div class="pill-matrix">
+          <div class="matrix-pill"><i class="fa-brands fa-html5"></i> HTML5 Layouts</div>
+          <div class="matrix-pill"><i class="fa-brands fa-css3-alt"></i> Fluid Grid Matrix</div>
+          <div class="matrix-pill"><i class="fa-brands fa-js"></i> Dynamic JavaScript DOM</div>
+          <div class="matrix-pill"><i class="fa-solid fa-wand-magic-sparkles"></i> Glassmorphism Componentry</div>
+        </div>
+      </div>
+
+      <div class="arch-card">
+        <div class="card-head">
+          <div class="icon-container"><i class="fa-solid fa-terminal"></i></div>
+          <h3>Server Engines</h3>
+        </div>
+        <div class="pill-matrix">
+          <div class="matrix-pill"><i class="fa-brands fa-python"></i> Python Core Logic</div>
+          <div class="matrix-pill"><i class="fa-brands fa-node-js"></i> Node.js Runtime</div>
+        </div>
+      </div>
+
+      <div class="arch-card span-two">
+        <div class="card-head">
+          <div class="icon-container"><i class="fa-solid fa-database"></i></div>
+          <h3>Storage Protocols & Version Engines</h3>
+        </div>
+        <div class="pill-matrix">
+          <div class="matrix-pill"><i class="fa-solid fa-database"></i> JSON Structural Trees</div>
+          <div class="matrix-pill"><i class="fa-solid fa-server"></i> Async File System I/O</div>
+          <div class="matrix-pill"><i class="fa-brands fa-git-alt" style="color:#f05032"></i> Git Code Version Management</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="deployments">
+    <h2>Production Deployments</h2>
+    <p class="section-subtitle">Live Monitored Architectures</p>
+    
+    <div class="deployments-masonry">
+      <div class="deploy-card">
+        <div class="deploy-visual">
+          <i class="fa-solid fa-gamepad v-icon"></i>
+        </div>
+        <div class="deploy-body">
+          <h3>Glassmorphism Interactivity UI</h3>
+          <p>A responsive client application matrix designed around real-time interface tracking calculations and modern viewport adaptive formatting rules.</p>
+          <div class="tag-row">
+            <span class="tag-badge prime">Client Side</span>
+            <span class="tag-badge">Semantic HTML5</span>
+            <span class="tag-badge">CSS Flexbox</span>
+            <span class="tag-badge">JS Logic</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="deploy-card">
+        <div class="deploy-visual">
+          <i class="fa-solid fa-network-wired v-icon"></i>
+        </div>
+        <div class="deploy-body">
+          <h3>Data Matrix Synthesis Script</h3>
+          <p>High-efficiency automated backend logic written to ingest, process, structure, and group corporate telemetry logs from multidimensional structural tables.</p>
+          <div class="tag-row">
+            <span class="tag-badge prime">Server Core</span>
+            <span class="tag-badge">Python Engine</span>
+            <span class="tag-badge">JSON Formats</span>
+            <span class="tag-badge">File I/O</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="portal">
+    <h2>Secure Link Portal</h2>
+    <p class="section-subtitle">Establish Terminal Connection Line</p>
+    
+    <div class="portal-layout">
+      <div class="portal-endpoints">
+        <div class="end-node">
+          <div class="node-shell"><i class="fa-solid fa-envelope-open-text"></i></div>
+          <div>
+            <span>Ecosystem Endpoint</span>
+            <h4>maneshrh895@gmail.com</h4>
+          </div>
+        </div>
+        <div class="end-node">
+          <div class="node-shell"><i class="fa-solid fa-location-crosshairs"></i></div>
+          <div>
+            <span>Base Node Location</span>
+            <h4>Hyderabad, India</h4>
+          </div>
+        </div>
+      </div>
+
+      <div class="portal-fields">
+        <input type="text" class="field-node" placeholder="Sender Identity Protocol" required>
+        <input type="email" class="field-node" placeholder="Network Return Line Address" required>
+        <textarea class="field-node" rows="5" placeholder="Payload Data Stream Input..." required></textarea>
+        <button class="btn btn-main" style="justify-content: center;">Transmit Packet Data</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 Kongalla Vivek | Full-Stack Systems Core Architecture.</p>
+  </footer>
+
+  <script>
+    // Header Blur Transition Logic
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 40) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    });
+  </script>
+</body>
+</html>
